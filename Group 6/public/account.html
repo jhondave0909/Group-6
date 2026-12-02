@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clothing - My Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Clothing</h1>
+    <nav>
+      <a href="index.html" title="Home" aria-label="Home">&#127968;</a>
+      <a href="products.html" title="Products" aria-label="Products">&#128085;</a>
+      <a href="cart.html" id="cart-link" title="Cart" aria-label="Cart">&#128722;<span id="cart-badge" class="cart-count"></span></a>
+      <a href="wishlist.html" title="Wishlist" aria-label="Wishlist">&#10084;&#65039;</a>
+      <a href="account.html" title="Account" aria-label="Account">&#128100;</a>
+      <a href="contact.html" title="Contact" aria-label="Contact">&#9993;&#65039;</a>
+      <a href="aboutus.html" title="About Us" aria-label="About Us">&#8505;&#65039;</a>
+    </nav>
+  </header>
+
+  <section class="hero account">
+    <h2>My Account</h2>
+
+    <p id="loading" class="note" style="text-align:center">Loading...</p>
+
+    <!-- Logged out -->
+    <div id="auth-box" class="hidden" style="text-align:center">
+      <p>Please log in or create an account to see your orders.</p>
+      <div class="cart-buttons" style="justify-content:center">
+        <a href="login.html" class="btn">Log In</a>
+        <a href="register.html" class="btn light">Sign Up</a>
+      </div>
+    </div>
+
+    <!-- Logged in -->
+    <div id="user-box" class="hidden">
+      <div class="account-row">
+        <div>
+          <h3 id="user-name" style="margin:0"></h3>
+          <span id="user-email" class="note"></span>
+        </div>
+        <div>
+          <a href="admin.html" id="admin-btn" class="btn hidden">Admin Panel</a>
+          <button type="button" class="remove-btn" onclick="doLogout()">Log Out</button>
+        </div>
+      </div>
+      <h3>Order History</h3>
+      <div id="orders"></div>
+      <p id="no-orders" class="empty-message">You have no orders yet.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-cols">
+      <div>
+        <h4>Clothing</h4>
+        <p>Everyday streetwear at affordable prices.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="products.html#jackets">Jackets</a>
+        <a href="products.html#tshirts">T-Shirts</a>
+        <a href="products.html#caps">Caps</a>
+        <a href="products.html#shoes">Shoes</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="account.html">My Account &amp; Orders</a>
+        <p>Returns accepted within 7 days.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Davao City, Philippines</p>
+        <p>clothing@example.com</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Clothing. All rights reserved.</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="site.js"></script>
+  <script>
+    function peso(a) { return "\u20B1" + Number(a).toLocaleString("en-PH", { minimumFractionDigits: 2 }); }
+
+    function doLogout() {
+      api("POST", "/api/logout", null, function () { location.href = "index.html"; });
+    }
+
+    function showOrders() {
+      api("GET", "/api/orders", null, function (err, all) {
+        var box = document.getElementById("orders");
+        box.innerHTML = "";
+        all = all || [];
+        for (var i = 0; i < all.length; i++) {
+          var o = all[i], items = "";
+          for (var k = 0; k < o.items.length; k++) {
+            items += "<li>" + esc(o.items[k].name) + " x " + o.items[k].qty + " - " + peso(o.items[k].price * o.items[k].qty) + "</li>";
+          }
+          box.innerHTML +=
+            "<div class='order-card'>" +
+              "<h4>" + esc(o.number) + " <span class='status " + esc(o.status.toLowerCase()) + "'>" + esc(o.status) + "</span></h4>" +
+              "<small>" + esc(o.created_at) + " (UTC)</small>" +
+              "<ul>" + items + "</ul>" +
+              "<p><strong>Total:</strong> " + peso(o.total) + " (" + esc(o.method) + ")</p>" +
+              "<p><strong>Deliver to:</strong> " + esc(o.address) + ", " + esc(o.city) + "</p>" +
+            "</div>";
+        }
+        document.getElementById("no-orders").style.display = all.length === 0 ? "block" : "none";
+      });
+    }
+
+    loadUser(function (user) {
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("auth-box").className = user ? "hidden" : "";
+      document.getElementById("user-box").className = user ? "" : "hidden";
+      if (!user) { return; }
+      document.getElementById("user-name").innerHTML = esc(user.name);
+      document.getElementById("user-email").innerHTML = esc(user.email);
+      if (user.role === "admin") { document.getElementById("admin-btn").className = "btn"; }
+      showOrders();
+    });
+  </script>
+</body>
+</html>

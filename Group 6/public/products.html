@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clothing - Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Clothing</h1>
+    <nav>
+      <a href="index.html" title="Home" aria-label="Home">&#127968;</a>
+      <a href="products.html" title="Products" aria-label="Products">&#128085;</a>
+      <a href="cart.html" id="cart-link" title="Cart" aria-label="Cart">&#128722;<span id="cart-badge" class="cart-count"></span></a>
+      <a href="wishlist.html" title="Wishlist" aria-label="Wishlist">&#10084;&#65039;</a>
+      <a href="account.html" title="Account" aria-label="Account">&#128100;</a>
+      <a href="contact.html" title="Contact" aria-label="Contact">&#9993;&#65039;</a>
+      <a href="aboutus.html" title="About Us" aria-label="About Us">&#8505;&#65039;</a>
+    </nav>
+  </header>
+
+  <section class="hero products">
+    <h2>Our Products</h2>
+
+    <!-- Category links -->
+    <div class="categories">
+      <a href="#jackets">Jackets</a>
+      <a href="#tshirts">T-Shirts</a>
+      <a href="#caps">Caps</a>
+      <a href="#shoes">Shoes</a>
+      <a href="#accessories">Accessories</a>
+    </div>
+
+    <!-- Search and sort -->
+    <div class="toolbar">
+      <input type="text" id="search" placeholder="Search products..." oninput="filterProducts()">
+      <select id="sort" onchange="sortProducts()">
+        <option value="default">Sort by: Default</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </div>
+
+    <div id="product-list"><p class="note" style="text-align:center">Loading products...</p></div>
+
+    <p id="no-results" class="empty-message">No products found.</p>
+  </section>
+
+  <footer>
+    <div class="footer-cols">
+      <div>
+        <h4>Clothing</h4>
+        <p>Everyday streetwear at affordable prices.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="products.html#jackets">Jackets</a>
+        <a href="products.html#tshirts">T-Shirts</a>
+        <a href="products.html#caps">Caps</a>
+        <a href="products.html#shoes">Shoes</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="account.html">My Account &amp; Orders</a>
+        <p>Returns accepted within 7 days.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Davao City, Philippines</p>
+        <p>clothing@example.com</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Clothing. All rights reserved.</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="site.js"></script>
+  <script src="shop.js"></script>
+  <script>loadProducts("product-list", true);</script>
+</body>
+</html>

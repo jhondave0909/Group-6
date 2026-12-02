@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clothing - Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Clothing Admin</h1>
+    <nav>
+      <a href="index.html" title="View Shop" aria-label="View Shop">&#127968;</a>
+      <a href="#" id="logout" title="Log Out" aria-label="Log Out">&#128682;</a>
+    </nav>
+  </header>
+
+  <div class="admin-wrap">
+    <div class="admin-tabs" id="tabs">
+      <button type="button" data-tab="dashboard">Dashboard</button>
+      <button type="button" data-tab="orders" class="off">Orders</button>
+      <button type="button" data-tab="products" class="off">Products</button>
+      <button type="button" data-tab="users" class="off">Customers</button>
+      <button type="button" data-tab="messages" class="off">Messages<span id="unread" class="dot" style="display:none"></span></button>
+    </div>
+    <div id="view"><p class="note">Loading...</p></div>
+  </div>
+
+  <footer>
+    <p class="copyright" style="border:none;margin:0;padding:0">&copy; 2026 Clothing. Admin panel.</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="site.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

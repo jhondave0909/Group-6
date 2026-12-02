@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clothing - Log In</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Clothing</h1>
+    <nav>
+      <a href="index.html" title="Home" aria-label="Home">&#127968;</a>
+      <a href="products.html" title="Products" aria-label="Products">&#128085;</a>
+      <a href="cart.html" id="cart-link" title="Cart" aria-label="Cart">&#128722;<span id="cart-badge" class="cart-count"></span></a>
+      <a href="wishlist.html" title="Wishlist" aria-label="Wishlist">&#10084;&#65039;</a>
+      <a href="account.html" title="Account" aria-label="Account">&#128100;</a>
+      <a href="contact.html" title="Contact" aria-label="Contact">&#9993;&#65039;</a>
+      <a href="aboutus.html" title="About Us" aria-label="About Us">&#8505;&#65039;</a>
+    </nav>
+  </header>
+
+  <section class="hero auth">
+    <h2>Log In</h2>
+    <form id="login-form">
+      <label for="email">Email:</label>
+      <input type="email" id="email" required autocomplete="email">
+      <label for="password">Password:</label>
+      <input type="password" id="password" required autocomplete="current-password">
+      <button type="submit" id="submit-btn">Log In</button>
+    </form>
+    <p id="auth-message" class="note error"></p>
+    <p class="auth-switch">No account yet? <a href="register.html" id="reg-link">Sign up</a></p>
+  </section>
+
+  <footer>
+    <div class="footer-cols">
+      <div>
+        <h4>Clothing</h4>
+        <p>Everyday streetwear at affordable prices.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="products.html#jackets">Jackets</a>
+        <a href="products.html#tshirts">T-Shirts</a>
+        <a href="products.html#caps">Caps</a>
+        <a href="products.html#shoes">Shoes</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="account.html">My Account &amp; Orders</a>
+        <p>Returns accepted within 7 days.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Davao City, Philippines</p>
+        <p>clothing@example.com</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Clothing. All rights reserved.</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="site.js"></script>
+  <script>
+    var msg = document.getElementById("auth-message");
+    // Only allow going back to a page on this site
+    function nextPage() {
+      var n = new URLSearchParams(location.search).get("next") || "";
+      return /^[\w\-]+\.html$/.test(n) ? n : "";
+    }
+    loadUser(function (user) {
+      if (user) { location.replace(nextPage() || (user.role === "admin" ? "admin.html" : "account.html")); }
+    });
+    if (nextPage()) { document.getElementById("reg-link").href = "register.html?next=" + nextPage(); }
+
+    document.getElementById("login-form").onsubmit = function (e) {
+      e.preventDefault();
+      var btn = document.getElementById("submit-btn");
+      btn.disabled = true;
+      msg.innerHTML = "";
+      api("POST", "/api/login", {
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+      }, function (err, data) {
+        btn.disabled = false;
+        if (err) { msg.innerHTML = esc(err); return; }
+        location.href = nextPage() || (data.user.role === "admin" ? "admin.html" : "account.html");
+      });
+    };
+  </script>
+</body>
+</html>
